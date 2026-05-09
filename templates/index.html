@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text Summarizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Text Summarizer</h1>
+            <p>Paste your lengthy article below and let our NLP engine create a concise summary.</p>
+        </header>
+        
+        <main>
+            <div class="input-section">
+                <label for="source-text">Original Text</label>
+                <textarea id="source-text" placeholder="Paste your text here... (minimum 5 sentences recommended)"></textarea>
+                
+                <div class="controls">
+                    <div class="slider-container">
+                        <label for="length-slider">Summary Length: <span id="length-value">3</span> sentences</label>
+                        <input type="range" id="length-slider" min="1" max="10" value="3">
+                    </div>
+                    <button id="summarize-btn">Summarize Text</button>
+                </div>
+            </div>
+            
+            <div class="output-section">
+                <div class="loading" id="loading-indicator">
+                    <div class="spinner"></div>
+                    <p>Analyzing and summarizing...</p>
+                </div>
+                
+                <div class="result-container" id="result-container" style="display: none;">
+                    <label>Generated Summary</label>
+                    <div id="summary-result" class="summary-result"></div>
+                    <button id="copy-btn" class="secondary-btn">Copy to Clipboard</button>
+                </div>
+                
+                <div class="error-container" id="error-container" style="display: none;">
+                    <p id="error-message"></p>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Powered by NLP techniques (LSA & TF-IDF)</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
